@@ -2,59 +2,74 @@
 
 AI 自动整理宝宝照片，按年龄和场景分组，生成成长纪念卡。
 
-## MVP 功能
+## ✨ MVP 功能
 
-1. 输入宝宝出生日期
-2. 上传 8-20 张照片
-3. 自动读取 EXIF 拍摄时间，计算宝宝当时年龄
-4. AI 识别场景标签（demo 阶段用 mock）
-5. 自动分组到相册（100天纪念、生日回忆、日常成长…）
-6. 生成可分享的成长纪念卡
+1. 🎉 输入宝宝名字和出生日期
+2. 📸 上传照片或体验 Demo
+3. 🤖 AI 自动识别场景、计算年龄、智能分组
+4. 📚 按相册展示（100天纪念、生日派对、日常成长等）
+5. 🎨 生成精美成长纪念卡，可截图分享
 
-## 技术栈
+## 🎯 技术栈
 
-- **前端**: Expo / React Native
+- **前端**: React 18 + Vite + TailwindCSS
 - **后端**: Node.js Express
-- **存储**: 本地 JSON（MVP 阶段）
-- **图像识别**: Mock 标签 → Apple Vision / ML Kit → OpenAI/Qwen-VL
+- **UI 设计**: 温暖母婴风格，柔和色调，圆角卡片
+- **Demo 模式**: 内置 SVG 占位图，无需真实上传即可体验
 
-## 核心数据结构
+## 🚀 Quick Start
 
-```json
-{
-  "photoId": "p001",
-  "takenAt": "2026-04-29",
-  "babyAgeDays": 100,
-  "babyAgeLabel": "100天",
-  "scene": "birthday",
-  "tags": ["宝宝", "蛋糕", "家庭", "笑容"],
-  "album": "100天纪念",
-  "caption": "宝宝100天啦，留下这个开心的瞬间。"
-}
-```
-
-## 自动分组规则
-
-**年龄节点优先**: 30天、100天、6个月、1岁
-**事件场景其次**: birthday、eating、sleep、outing、family
-**兜底**: 日常成长
-
-## 页面
-
-1. 出生日期输入页
-2. 上传照片页
-3. AI 整理结果页
-4. 分享卡片 / 成长相册页
-
-## Quick Start
-
+### 安装依赖
 ```bash
-# 后端
-cd server && npm install && npm run dev
-
-# 前端
-cd client && npx expo start
+npm install
 ```
+
+### 开发模式（前后端同时启动）
+```bash
+npm run dev
+```
+- 前端: http://localhost:3000
+- 后端: http://localhost:3001
+
+### 生产部署
+```bash
+# 1. 构建前端
+npm run build
+
+# 2. 启动服务（会 serve 前端静态文件）
+npm start
+```
+访问 http://localhost:3001 即可使用完整应用。
+
+## 📁 项目结构
+
+```
+baby-album/
+├── client/           # React 前端
+│   ├── src/
+│   │   ├── pages/    # 4个页面：欢迎、上传、结果、分享卡
+│   │   ├── App.jsx
+│   │   └── index.css # TailwindCSS 样式
+│   └── public/
+│       └── demo/     # Demo 占位图（SVG）
+├── server/           # Express 后端
+│   └── src/
+│       ├── index.js
+│       └── routes/
+└── package.json      # Monorepo 根配置
+```
+
+## 🎨 设计特色
+
+- 💝 温暖柔和的配色（淡粉、奶油色、天空蓝）
+- 🎯 圆角卡片设计，柔和阴影
+- 📱 移动优先，完全响应式
+- ✨ 可爱的 emoji 和动画效果
+- 🎁 精美的成长纪念卡（可截图分享）
+
+## 🧪 体验 Demo
+
+点击"体验 Demo"按钮，使用内置的 SVG 占位图快速体验完整流程，无需上传真实照片。
 
 ## License
 
