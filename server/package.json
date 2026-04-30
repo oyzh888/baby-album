@@ -1,0 +1,17 @@
+{
+  "name": "baby-album-server",
+  "version": "0.1.0",
+  "description": "Baby Album MVP backend",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "exif-parser": "^0.1.12",
+    "cors": "^2.8.5",
+    "uuid": "^10.0.0"
+  }
+}
