@@ -1,27 +1,23 @@
 import { useState, useRef } from 'react'
 
+// Demo photos with real images and milestone-targeted dates
+// birthDate default: 2025-12-01, so we calculate offsets to hit milestones
 const DEMO_PHOTOS = [
-  { id: 1, scene: '生日派对', color: '#FFB6C1', emoji: '🎂' },
-  { id: 2, scene: '日常玩耍', color: '#FFE4B5', emoji: '🧸' },
-  { id: 3, scene: '户外踏青', color: '#98FB98', emoji: '🌳' },
-  { id: 4, scene: '安睡时光', color: '#B0E0E6', emoji: '😴' },
-  { id: 5, scene: '美食时间', color: '#FFDAB9', emoji: '🍼' },
-  { id: 6, scene: '亲子时刻', color: '#E6E6FA', emoji: '👨‍👩‍👧' },
-  { id: 7, scene: '笑容满面', color: '#FFF0F5', emoji: '😊' },
-  { id: 8, scene: '探索世界', color: '#F0E68C', emoji: '🔍' },
+  { id: 1, scene: '初见世界', img: '/demo/newborn.jpg', daysOffset: 3 },
+  { id: 2, scene: '安睡时光', img: '/demo/baby-sleeping.jpg', daysOffset: 15 },
+  { id: 3, scene: '满月留念', img: '/demo/baby-smiling.jpg', daysOffset: 30 },
+  { id: 4, scene: '亲子时刻', img: '/demo/baby-parent.jpg', daysOffset: 60 },
+  { id: 5, scene: '百天纪念', img: '/demo/baby-100days.jpg', daysOffset: 100 },
+  { id: 6, scene: '美食初体验', img: '/demo/baby-eating.jpg', daysOffset: 130 },
+  { id: 7, scene: '半岁啦', img: '/demo/baby-bath.jpg', daysOffset: 180 },
+  { id: 8, scene: '探索世界', img: '/demo/baby-crawling.jpg', daysOffset: 220 },
+  { id: 9, scene: '户外踏青', img: '/demo/baby-outdoor.jpg', daysOffset: 280 },
+  { id: 10, scene: '家庭合影', img: '/demo/family-portrait.jpg', daysOffset: 320 },
+  { id: 11, scene: '生日派对', img: '/demo/baby-birthday.jpg', daysOffset: 365 },
+  { id: 12, scene: '快乐玩耍', img: '/demo/baby-playing.jpg', daysOffset: 400 },
 ]
 
-function DemoPhotoPlaceholder({ photo, index }) {
-  return (
-    <div
-      className="aspect-square rounded-xl flex flex-col items-center justify-center text-white font-medium shadow-md"
-      style={{ backgroundColor: photo.color }}
-    >
-      <div className="text-4xl mb-2">{photo.emoji}</div>
-      <div className="text-sm opacity-90">{photo.scene}</div>
-    </div>
-  )
-}
+
 
 export default function UploadPage({ babyInfo, onNext, onBack }) {
   const [uploadedPhotos, setUploadedPhotos] = useState([])
@@ -61,13 +57,20 @@ export default function UploadPage({ babyInfo, onNext, onBack }) {
 
   const handleDemo = () => {
     setIsProcessing(true)
-    const demoPhotos = DEMO_PHOTOS.map((photo, idx) => ({
-      id: Date.now() + idx,
-      demoData: photo,
-      isDemo: true,
-      takenAt: new Date(Date.now() - (DEMO_PHOTOS.length - idx) * 15 * 24 * 60 * 60 * 1000)
-        .toISOString().split('T')[0]
-    }))
+    // Use babyInfo.birthDate or default to 2025-12-01
+    const birthDate = babyInfo.birthDate || '2025-12-01'
+    const birth = new Date(birthDate)
+    const demoPhotos = DEMO_PHOTOS.map((photo) => {
+      const taken = new Date(birth)
+      taken.setDate(taken.getDate() + photo.daysOffset)
+      return {
+        id: Date.now() + photo.id,
+        isDemo: true,
+        preview: photo.img,
+        demoData: { scene: photo.scene, img: photo.img },
+        takenAt: taken.toISOString().split('T')[0]
+      }
+    })
     setTimeout(() => {
       setIsProcessing(false)
       onNext(demoPhotos)

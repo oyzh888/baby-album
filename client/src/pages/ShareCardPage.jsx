@@ -83,24 +83,20 @@ export default function ShareCardPage({ babyInfo, photos, albums, onBack, onRese
 
           {/* 照片拼图 */}
           <div className="grid grid-cols-3 gap-2 mb-6">
-            {selectedPhotos.map((photo, idx) => (
-              <div key={photo.id} className="aspect-square rounded-xl overflow-hidden shadow-md">
-                {photo.isDemo && photo.demoData ? (
-                  <div
-                    className="w-full h-full flex items-center justify-center text-white text-3xl"
-                    style={{ backgroundColor: photo.demoData.color }}
-                  >
-                    {photo.demoData.emoji}
-                  </div>
-                ) : (
+            {selectedPhotos.map((photo, idx) => {
+              const imgSrc = photo.isDemo && photo.demoData?.img
+                ? photo.demoData.img
+                : photo.preview
+              return (
+                <div key={photo.id} className="aspect-square rounded-xl overflow-hidden shadow-md">
                   <img
-                    src={photo.preview}
+                    src={imgSrc}
                     alt={`照片 ${idx + 1}`}
                     className="w-full h-full object-cover"
                   />
-                )}
-              </div>
-            ))}
+                </div>
+              )
+            })}
           </div>
 
           {/* 里程碑 */}

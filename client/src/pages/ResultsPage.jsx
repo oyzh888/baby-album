@@ -78,31 +78,23 @@ function groupPhotos(photos, birthDate) {
 }
 
 function PhotoCard({ photo }) {
-  if (photo.isDemo && photo.demoData) {
-    return (
-      <div className="card overflow-hidden">
-        <div
-          className="w-full aspect-square rounded-xl flex flex-col items-center justify-center text-white mb-3"
-          style={{ backgroundColor: photo.demoData.color }}
-        >
-          <div className="text-5xl mb-2">{photo.demoData.emoji}</div>
-          <div className="text-sm opacity-90">{photo.demoData.scene}</div>
-        </div>
-        <div className="space-y-1">
-          <p className="text-sm font-medium text-gray-800">{photo.caption}</p>
-          <p className="text-xs text-gray-500">📅 {photo.takenAt}</p>
-        </div>
-      </div>
-    )
-  }
+  const imgSrc = photo.isDemo && photo.demoData?.img
+    ? photo.demoData.img
+    : photo.preview
 
   return (
-    <div className="card overflow-hidden">
-      <img
-        src={photo.preview}
-        alt={photo.caption}
-        className="w-full aspect-square object-cover rounded-xl mb-3"
-      />
+    <div className="card overflow-hidden group">
+      <div className="relative overflow-hidden rounded-xl mb-3">
+        <img
+          src={imgSrc}
+          alt={photo.caption}
+          className="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-2">
+          <p className="text-white text-xs font-medium">{photo.age}</p>
+        </div>
+      </div>
       <div className="space-y-1">
         <p className="text-sm font-medium text-gray-800">{photo.caption}</p>
         <p className="text-xs text-gray-500">📅 {photo.takenAt}</p>
